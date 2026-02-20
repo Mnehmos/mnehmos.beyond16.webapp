@@ -1,0 +1,27 @@
+{
+  "name": "mnehmos.beyond16.webapp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "chat:server": "node server/chat-server.js",
+    "start": "node server/chat-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/ajv": "^0.0.5",
+    "@types/node": "^25.2.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mnehmos.beyond16.ai/schemas/personality-state.schema.json",
+  "title": "Personality State Vector",
+  "description": "Schema for Personality State Vector objects used in the Beyond 16 Conversational Cognitive Modeling & Training System. Represents a user's current cognitive operating patterns with real-time updates across 5 personality axes, confidence scoring, and dual vector support for baseline and intent states.",
+  "type": "object",
+  "properties": {
+    "state_id": {
+      "description": "Unique identifier for this personality state vector instance",
+      "type": "string",
+      "format": "uuid"
+    },
+    "user_id": {
+      "description": "Unique identifier for the user this state vector belongs to",
+      "type": "string",
+      "format": "uuid"
+    },
+    "baseline_vector": {
+      "description": "Represents the user's natural, baseline personality tendencies (not modified by training)",
+      "type": "object",
+      "properties": {
+        "energy_flow": {
+          "description": "Energy direction: -1.0 = Internalized (introverted), +1.0 = Externalized (extroverted)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "information_lens": {
+          "description": "Information processing style: -1.0 = Concrete (detail-oriented), +1.0 = Abstract (big-picture)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "decision_driver": {
+          "description": "Decision-making approach: -1.0 = Logical (analytical), +1.0 = Human (empathetic)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "structure_preference": {
+          "description": "Structure orientation: -1.0 = Structured (rigid), +1.0 = Adaptive (flexible)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "self_regulation": {
+          "description": "Self-regulation style: -1.0 = Stable (consistent), +1.0 = Dynamic (responsive)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        }
+      },
+      "required": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+    },
+    "intent_vector": {
+      "description": "Represents the user's target personality mode for training or specific contexts",
+      "type": "object",
+      "properties": {
+        "energy_flow": {
+          "description": "Energy direction: -1.0 = Internalized (introverted), +1.0 = Externalized (extroverted)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "information_lens": {
+          "description": "Information processing style: -1.0 = Concrete (detail-oriented), +1.0 = Abstract (big-picture)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "decision_driver": {
+          "description": "Decision-making approach: -1.0 = Logical (analytical), +1.0 = Human (empathetic)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "structure_preference": {
+          "description": "Structure orientation: -1.0 = Structured (rigid), +1.0 = Adaptive (flexible)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "self_regulation": {
+          "description": "Self-regulation style: -1.0 = Stable (consistent), +1.0 = Dynamic (responsive)",
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0
+        }
+      },
+      "required": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+    },
+    "confidence_scores": {
+      "description": "Confidence scores for each personality axis (-1.0 to +1.0 where 0.0 = no confidence, 1.0 = highest confidence)",
+      "type": "object",
+      "properties": {
+        "energy_flow": {
+          "description": "Confidence score for energy_flow axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "information_lens": {
+          "description": "Confidence score for information_lens axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "decision_driver": {
+          "description": "Confidence score for decision_driver axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "structure_preference": {
+          "description": "Confidence score for structure_preference axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "self_regulation": {
+          "description": "Confidence score for self_regulation axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "required": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+    },
+    "skill_adaptation_score": {
+      "description": "Skill adaptation scores for each personality axis, tracking training progress without modifying baseline",
+      "type": "object",
+      "properties": {
+        "energy_flow": {
+          "description": "Skill adaptation score for energy_flow axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "information_lens": {
+          "description": "Skill adaptation score for information_lens axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "decision_driver": {
+          "description": "Skill adaptation score for decision_driver axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "structure_preference": {
+          "description": "Skill adaptation score for structure_preference axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "self_regulation": {
+          "description": "Skill adaptation score for self_regulation axis",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "required": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+    },
+    "explainability_metadata": {
+      "description": "Metadata for explaining what influenced this state vector (questions, exercises, interactions)",
+      "type": "object",
+      "properties": {
+        "source_events": {
+          "description": "List of events that contributed to this state (question IDs, exercise IDs, interaction timestamps)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_id": {
+                "description": "Unique identifier for the contributing event",
+                "type": "string"
+              },
+              "event_type": {
+                "description": "Type of event (question, exercise, interaction)",
+                "type": "string",
+                "enum": ["question", "exercise", "interaction"]
+              },
+              "timestamp": {
+                "description": "When the event occurred",
+                "type": "string",
+                "format": "date-time"
+              },
+              "impact_score": {
+                "description": "Normalized impact of this event on the state vector",
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              }
+            },
+            "required": ["event_id", "event_type", "timestamp", "impact_score"]
+          },
+          "uniqueItems": true
+        },
+        "session_context": {
+          "description": "Context of the session that produced this state vector",
+          "type": "string",
+          "enum": ["assessment", "training", "live_mirror", "reflection"]
+        },
+        "dominant_influencer": {
+          "description": "Axis that changed most significantly from previous state",
+          "type": "string",
+          "enum": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+        }
+      },
+      "required": ["source_events", "session_context"]
+    },
+    "created_at": {
+      "description": "Timestamp when this state vector was created",
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "description": "Timestamp when this state vector was last updated",
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "description": "Version number of this state vector",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "required": [
+    "state_id",
+    "user_id",
+    "baseline_vector",
+    "intent_vector",
+    "confidence_scores",
+    "skill_adaptation_score",
+    "explainability_metadata",
+    "created_at",
+    "updated_at",
+    "version"
+  ],
+  "examples": [
+    {
+      "state_id": "s1t2u3v4-5678-90wx-yzab-cdefghijklmn",
+      "user_id": "u1v2w3x4-5678-90yz-abcde-fghijklmnop",
+      "baseline_vector": {
+        "energy_flow": -0.3,
+        "information_lens": 0.6,
+        "decision_driver": -0.2,
+        "structure_preference": -0.7,
+        "self_regulation": 0.1
+      },
+      "intent_vector": {
+        "energy_flow": 0.4,
+        "information_lens": 0.2,
+        "decision_driver": 0.5,
+        "structure_preference": 0.3,
+        "self_regulation": 0.7
+      },
+      "confidence_scores": {
+        "energy_flow": 0.85,
+        "information_lens": 0.92,
+        "decision_driver": 0.78,
+        "structure_preference": 0.88,
+        "self_regulation": 0.75
+      },
+      "skill_adaptation_score": {
+        "energy_flow": 0.65,
+        "information_lens": 0.42,
+        "decision_driver": 0.78,
+        "structure_preference": 0.33,
+        "self_regulation": 0.51
+      },
+      "explainability_metadata": {
+        "source_events": [
+          {
+            "event_id": "q1r2s3t4-5678-90uv-wxyz-abcdefghij",
+            "event_type": "question",
+            "timestamp": "2023-10-15T14:30:00Z",
+            "impact_score": 0.45
+          },
+          {
+            "event_id": "e1f2g3h4-5678-90ij-klmn-opqrstuvwxyz",
+            "event_type": "exercise",
+            "timestamp": "2023-10-15T14:38:00Z",
+            "impact_score": 0.62
+          }
+        ],
+        "session_context": "training",
+        "dominant_influencer": "decision_driver"
+      },
+      "created_at": "2023-10-15T14:30:00Z",
+      "updated_at": "2023-10-15T14:45:00Z",
+      "version": "1.2.0"
+    }
+  ]
+}

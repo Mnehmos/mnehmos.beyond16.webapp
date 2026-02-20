@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mnehmos.beyond16.ai/schemas/question.schema.json",
+  "title": "Question",
+  "description": "Schema for questions used in the Beyond 16 Conversational Cognitive Modeling & Training System. Questions are structured to enable neutral, adaptive psychometric inference across 5 personality axes.",
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "description": "Unique identifier for the question",
+      "type": "string",
+      "format": "uuid"
+    },
+    "text": {
+      "description": "The actual question text presented to the user",
+      "type": "string",
+      "minLength": 1
+    },
+    "axis_target": {
+      "description": "Personality axes that this question targets for inference. A question may target multiple axes.",
+      "type": "array",
+      "items": {
+        "description": "Valid personality axes for cognitive inference",
+        "type": "string",
+        "enum": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "signal_type": {
+      "description": "Type of cognitive signal this question measures",
+      "type": "string",
+      "enum": ["behavioral_tendency", "cognitive_bias", "response_style", "meta_cognitive", "emotional_regulation"]
+    },
+    "depth_level": {
+      "description": "Psychological depth level of the question",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "context_tags": {
+      "description": "Contextual tags for filtering questions by scenario",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "emotional_load": {
+      "description": "Emotional intensity of the question (0.0 = neutral, 1.0 = highly emotional)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "disambiguation_targets": {
+      "description": "Specific psychological constructs this question helps disambiguate",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "effectiveness_score": {
+      "description": "Effectiveness rating of this question (0.0 = ineffective, 1.0 = highly effective)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "created_at": {
+      "description": "Timestamp when the question was created",
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "description": "Timestamp when the question was last updated",
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "description": "Version number of the question",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "required": [
+    "question_id",
+    "text",
+    "axis_target",
+    "signal_type",
+    "depth_level",
+    "context_tags",
+    "emotional_load",
+    "disambiguation_targets",
+    "effectiveness_score",
+    "created_at",
+    "updated_at",
+    "version"
+  ],
+  "examples": [
+    {
+      "question_id": "a1b2c3d4-5678-90ef-ghij-klmnopqrstuv",
+      "text": "When faced with a complex problem, do you prefer to work through it alone or discuss it with others?",
+      "axis_target": ["energy_flow", "decision_driver"],
+      "signal_type": "behavioral_tendency",
+      "depth_level": 2,
+      "context_tags": ["problem_solving", "collaboration"],
+      "emotional_load": 0.2,
+      "disambiguation_targets": ["introversion_extroversion", "individual_team_work"],
+      "effectiveness_score": 0.85,
+      "created_at": "2023-10-15T14:30:00Z",
+      "updated_at": "2023-10-15T14:30:00Z",
+      "version": "1.0.0"
+    }
+  ]
+}

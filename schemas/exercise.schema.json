@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mnehmos.beyond16.ai/schemas/exercise.schema.json",
+  "title": "Exercise",
+  "description": "Schema for exercises used in the Beyond 16 Conversational Cognitive Modeling & Training System. Exercises are structured to develop cognitive flexibility and mode control skills without modifying baseline personality inference. Spec v2: use `duration` (minutes) as the canonical field; legacy `duration_minutes` is accepted for migration.",
+  "type": "object",
+  "properties": {
+    "exercise_id": {
+      "description": "Unique identifier for the exercise",
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "description": "Short title of the exercise",
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "description": "Detailed description of the exercise and its objectives",
+      "type": "string",
+      "minLength": 1
+    },
+    "target_axis": {
+      "description": "Personality axes that this exercise targets for skill development. An exercise may target multiple axes.",
+      "type": "array",
+      "items": {
+        "description": "Valid personality axes for skill development",
+        "type": "string",
+        "enum": ["energy_flow", "information_lens", "decision_driver", "structure_preference", "self_regulation"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "skill_type": {
+      "description": "Type of skill development approach used in this exercise",
+      "type": "string",
+      "enum": ["practice", "stretch", "reinforcement"]
+    },
+    "context": {
+      "description": "Contextual scenario where this exercise is most applicable",
+      "type": "string",
+      "enum": ["work", "personal", "creative", "social", "learning"]
+    },
+    "difficulty": {
+      "description": "Normalized difficulty level of the exercise (1 = beginner, 5 = advanced)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "duration_minutes": {
+      "description": "Legacy duration field (minutes). Migration-only: prefer `duration`.",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "duration": {
+      "description": "Estimated duration of the exercise in minutes (Spec v2 canonical field)",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "emotional_load": {
+      "description": "Emotional intensity of the exercise (0.0 = neutral, 1.0 = highly emotional)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "reflection_prompt": {
+      "description": "Prompt to guide user reflection after completing the exercise to enhance meta-cognitive awareness",
+      "type": "string",
+      "minLength": 1
+    },
+    "instructions": {
+      "description": "Step-by-step instructions for completing the exercise",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "success_criteria": {
+      "description": "Criteria to determine successful completion of the exercise",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "skill_adaptation_focus": {
+      "description": "Specific skill adaptation metrics that this exercise targets",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "effectiveness_score": {
+      "description": "Effectiveness rating of this exercise (0.0 = ineffective, 1.0 = highly effective)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "created_at": {
+      "description": "Timestamp when the exercise was created",
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "description": "Timestamp when the exercise was last updated",
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "description": "Version number of the exercise",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "required": [
+    "exercise_id",
+    "title",
+    "description",
+    "target_axis",
+    "skill_type",
+    "context",
+    "difficulty",
+    "emotional_load",
+    "reflection_prompt",
+    "instructions",
+    "success_criteria",
+    "effectiveness_score",
+    "created_at",
+    "updated_at",
+    "version"
+  ],
+  "anyOf": [
+    { "required": ["duration"] },
+    { "required": ["duration_minutes"] }
+  ],
+  "examples": [
+    {
+      "exercise_id": "e1f2g3h4-5678-90ij-klmn-opqrstuvwxyz",
+      "title": "Active Listening Practice",
+      "description": "Develops skills to adapt information processing and decision-making styles when engaging with others in conversations.",
+      "target_axis": ["information_lens", "decision_driver"],
+      "skill_type": "practice",
+      "context": "social",
+      "difficulty": 2,
+      "duration_minutes": 8,
+      "emotional_load": 0.3,
+      "reflection_prompt": "Reflect on how your listening approach changed during this exercise. Did you notice yourself shifting between concrete and abstract thinking styles? How did this impact your understanding?",
+      "instructions": [
+        "Find a partner and take turns sharing a personal experience for 3 minutes each",
+        "While listening, focus on understanding the details rather than planning your response",
+        "After each share, summarize what you heard using specific examples",
+        "Discuss how your listening style affected your comprehension"
+      ],
+      "success_criteria": [
+        "Able to accurately summarize key details of the partner's story",
+        "Demonstrates active listening behaviors (eye contact, nodding, paraphrasing)",
+        "Identifies at least one way their listening style impacted understanding",
+        "Completes the exercise within the time limit"
+      ],
+      "skill_adaptation_focus": ["perspective_taking", "active_listening", "cognitive_flexibility"],
+      "effectiveness_score": 0.88,
+      "created_at": "2023-10-15T14:30:00Z",
+      "updated_at": "2023-10-15T14:30:00Z",
+      "version": "1.0.0"
+    },
+    {
+      "exercise_id": "b9c8d7e6-5432-10ji-hgfe-dcbaZYXWVUT",
+      "title": "Adaptive Problem Solving",
+      "description": "Challenges you to switch between structured and adaptive problem-solving approaches based on changing circumstances.",
+      "target_axis": ["structure_preference", "self_regulation"],
+      "skill_type": "stretch",
+      "context": "work",
+      "difficulty": 4,
+      "duration_minutes": 15,
+      "emotional_load": 0.6,
+      "reflection_prompt": "How did you respond when the problem parameters changed unexpectedly? Did you find it easy or difficult to switch from your preferred approach? What strategies helped you adapt?",
+      "instructions": [
+        "Start solving a structured problem using a step-by-step approach",
+        "After 5 minutes, introduce an unexpected constraint that changes the problem",
+        "Adapt your approach to accommodate the new constraint",
+        "Reflect on how your problem-solving style shifted during the exercise"
+      ],
+      "success_criteria": [
+        "Able to adapt problem-solving approach to new constraints",
+        "Demonstrates flexibility in switching between structured and adaptive styles",
+        "Identifies key challenges in adapting to unexpected changes",
+        "Develops at least one strategy for managing unexpected constraints"
+      ],
+      "skill_adaptation_focus": ["flexible_planning", "adaptability", "stress_management"],
+      "effectiveness_score": 0.92,
+      "created_at": "2023-10-16T09:15:00Z",
+      "updated_at": "2023-10-16T09:15:00Z",
+      "version": "1.1.0"
+    }
+  ]
+}
